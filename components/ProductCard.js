@@ -20,6 +20,7 @@ import {
   ChevronUp,
 } from "lucide-react";
 import Link from "next/link";
+import { toast } from "sonner";
 
 export default function ProductCard({ product }) {
   const [showChart, setShowChart] = useState(false);
@@ -29,7 +30,12 @@ export default function ProductCard({ product }) {
     if (!confirm("Remove this product from tracking?")) return;
 
     setDeleting(true);
-    await deleteProduct(product.id);
+    const result = await deleteProduct(product.id);
+
+    if (result.error) {
+      toast.error(result.error);
+      setDeleting(false);
+    }
   };
 
   return (
@@ -55,7 +61,7 @@ export default function ProductCard({ product }) {
 
             <div className="flex items-baseline gap-2">
               <span className="text-3xl font-bold text-orange-500">
-                {product.currency} {product.current_price}
+                {product.currency} {Number(product.current_price).toFixed(2)}
               </span>
               <Badge variant="secondary" className="gap-1">
                 <TrendingDown className="w-3 h-3" />
@@ -109,7 +115,7 @@ export default function ProductCard({ product }) {
             className="text-red-600 hover:text-red-700 hover:bg-red-50 gap-1"
           >
             <Trash2 className="w-4 h-4" />
-            Remove
+            {deleting ? "Removing..." : "Remove"}
           </Button>
         </div>
       </CardContent>
