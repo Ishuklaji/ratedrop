@@ -54,6 +54,23 @@ CRON_SECRET=
 - Works across sites — one tracker for Amazon, Zara, Walmart, and more
 - See the full price history for any product before deciding to buy
 
+## FAQ
+
+**How often are prices checked?**
+Once a day, via a scheduled Vercel cron job that hits `/api/cron/check-prices`.
+
+**Which sites are supported?**
+Any product page Firecrawl can read — Amazon, Zara, Walmart, and most other e-commerce sites.
+
+**Why didn't I get an alert when I added a product?**
+Alerts only fire on a price *drop* detected during a scheduled check, not on initial add. The first scrape just records the starting price.
+
+**Can I track the same product twice?**
+No — tracking is unique per user + URL. Re-adding the same URL updates the existing entry instead of duplicating it.
+
+**How do I stop tracking something?**
+Click "Remove" on the product card. This deletes it and its price history.
+
 ## Roadmap
 
 - Support tracking price targets and only alerting below a threshold
