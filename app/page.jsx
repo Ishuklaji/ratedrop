@@ -5,6 +5,7 @@ import AuthButton from "@/components/AuthButton";
 import Image from "next/image";
 import { getProducts } from "./actions";
 import ProductCard from "@/components/ProductCard";
+import FAQSection from "@/components/FAQSection";
 
 export default async function Home() {
   const supabase = await createClient();
@@ -124,6 +125,8 @@ export default async function Home() {
           </div>
         </section>
       )}
+
+      <FAQSection />
     </main>
   );
 }
