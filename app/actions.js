@@ -2,6 +2,7 @@
 
 import { createClient } from "@/utils/supabase/server";
 import { scrapeProduct } from "@/lib/firecrawl";
+import { sendFeedbackEmail } from "@/lib/email";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 
@@ -155,4 +156,21 @@ export async function getPriceHistory(productId) {
     console.error("Get price history error:", error);
     return [];
   }
+}
+
+export async function submitFeedback(formData) {
+  const message = formData.get("message")?.toString().trim();
+  const email = formData.get("email")?.toString().trim();
+
+  if (!message) {
+    return { error: "Feedback message is required" };
+  }
+
+  const result = await sendFeedbackEmail(message, email);
+
+  if (result.error) {
+    return { error: "Failed to send feedback. Please try again later." };
+  }
+
+  return { success: true };
 }

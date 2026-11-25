@@ -6,6 +6,7 @@ import Image from "next/image";
 import { getProducts } from "./actions";
 import ProductCard from "@/components/ProductCard";
 import FAQSection from "@/components/FAQSection";
+import FeedbackSection from "@/components/FeedbackSection";
 
 export default async function Home() {
   const supabase = await createClient();
@@ -127,6 +128,7 @@ export default async function Home() {
       )}
 
       <FAQSection />
+      <FeedbackSection />
     </main>
   );
 }
