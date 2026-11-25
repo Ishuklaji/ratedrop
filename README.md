@@ -71,6 +71,13 @@ No — tracking is unique per user + URL. Re-adding the same URL updates the exi
 **How do I stop tracking something?**
 Click "Remove" on the product card. This deletes it and its price history.
 
+## Feedback
+
+Found a bug or have a feature request? Open an issue on this repo at
+[github.com/Ishuklaji/ratedrop/issues](https://github.com/Ishuklaji/ratedrop/issues),
+or reach out directly — feedback on which sites fail to scrape correctly is
+especially useful since that's the main source of tracking failures.
+
 ## Roadmap
 
 - Support tracking price targets and only alerting below a threshold
