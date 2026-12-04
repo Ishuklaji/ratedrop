@@ -7,6 +7,8 @@ current price with [Firecrawl](https://firecrawl.dev), stores it in Supabase,
 and re-checks it daily via a Vercel cron job. If the price falls, you get an
 email alert with the old price, new price, and how much you saved.
 
+🚀 Try it live at [getratedrop.vercel.app](https://getratedrop.vercel.app) — sign in with Google and start tracking in seconds.
+
 ## Stack
 
 - [Next.js](https://nextjs.org) (App Router)
