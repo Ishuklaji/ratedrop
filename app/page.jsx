@@ -7,6 +7,7 @@ import { getProducts } from "./actions";
 import ProductCard from "@/components/ProductCard";
 import FAQSection from "@/components/FAQSection";
 import FeedbackSection from "@/components/FeedbackSection";
+import ThemeToggle from "@/components/ThemeToggle";
 
 export default async function Home() {
   const supabase = await createClient();
@@ -50,8 +51,11 @@ export default async function Home() {
               className="h-10 w-auto"
             />
           </div>
-          {/* auth button */}
-          <AuthButton user={user} />
+          <div className="flex items-center gap-3">
+            <ThemeToggle />
+            {/* auth button */}
+            <AuthButton user={user} />
+          </div>
         </div>
       </header>
 
