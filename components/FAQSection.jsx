@@ -31,7 +31,7 @@ const FAQS = [
 export default function FAQSection() {
   return (
     <section className="max-w-3xl mx-auto px-4 pb-20">
-      <h3 className="text-2xl font-bold text-gray-900 text-center mb-6">
+      <h3 className="text-2xl font-bold text-gray-900 text-center mb-6 dark:text-gray-50">
         Frequently Asked Questions
       </h3>
 
@@ -39,13 +39,13 @@ export default function FAQSection() {
         {FAQS.map(({ question, answer }) => (
           <details
             key={question}
-            className="group bg-white rounded-xl border border-gray-200 px-5 py-4 open:pb-4"
+            className="group bg-white rounded-xl border border-gray-200 px-5 py-4 open:pb-4 dark:bg-gray-900 dark:border-gray-800"
           >
-            <summary className="flex items-center justify-between gap-4 cursor-pointer list-none font-medium text-gray-900">
+            <summary className="flex items-center justify-between gap-4 cursor-pointer list-none font-medium text-gray-900 dark:text-gray-50">
               {question}
-              <ChevronDown className="w-4 h-4 shrink-0 text-gray-500 transition-transform group-open:rotate-180" />
+              <ChevronDown className="w-4 h-4 shrink-0 text-gray-500 transition-transform group-open:rotate-180 dark:text-gray-400" />
             </summary>
-            <p className="mt-3 text-sm text-gray-600">{answer}</p>
+            <p className="mt-3 text-sm text-gray-600 dark:text-gray-400">{answer}</p>
           </details>
         ))}
       </div>

@@ -55,7 +55,7 @@ export default function ProductCard({ product }) {
           )}
 
           <div className="flex-1 min-w-0">
-            <h3 className="font-semibold text-gray-900 line-clamp-2 mb-2">
+            <h3 className="font-semibold text-gray-900 line-clamp-2 mb-2 dark:text-gray-50">
               {product.name}
             </h3>
 
@@ -112,7 +112,7 @@ export default function ProductCard({ product }) {
             size="sm"
             onClick={handleDelete}
             disabled={deleting}
-            className="text-red-600 hover:text-red-700 hover:bg-red-50 gap-1"
+            className="text-red-600 hover:text-red-700 hover:bg-red-50 gap-1 dark:text-red-400 dark:hover:text-red-300 dark:hover:bg-red-950"
           >
             <Trash2 className="w-4 h-4" />
             {deleting ? "Removing..." : "Remove"}

@@ -39,8 +39,8 @@ export default async function Home() {
   ];
 
   return (
-    <main className="min-h-screen bg-linear-to-br from-orange-50 via-white to-orange-50">
-      <header className="bg-white/80 backdrop-blur-sm border-b border-gray-200 sticky top-0 z-10">
+    <main className="min-h-screen bg-linear-to-br from-orange-50 via-white to-orange-50 dark:from-gray-950 dark:via-gray-950 dark:to-gray-900">
+      <header className="bg-white/80 backdrop-blur-sm border-b border-gray-200 sticky top-0 z-10 dark:bg-gray-950/80 dark:border-gray-800">
         <div className="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
           <div className="flex items-center gap-3">
             <Image
@@ -62,13 +62,13 @@ export default async function Home() {
       {/* Hero Section */}
       <section className="py-20 px-4">
         <div className="max-w-7xl mx-auto text-center">
-          <div className="inline-flex items-center gap-2 bg-orange-100 text-orange-700 px-6 py-2 rounded-full text-sm font-medium mb-6">
+          <div className="inline-flex items-center gap-2 bg-orange-100 text-orange-700 px-6 py-2 rounded-full text-sm font-medium mb-6 dark:bg-orange-950 dark:text-orange-300">
             Made with ❤️ by Ishuklaji
           </div>
-          <h2 className="text-5xl font-bold text-gray-900 mb-4 tracking-tight">
+          <h2 className="text-5xl font-bold text-gray-900 mb-4 tracking-tight dark:text-gray-50">
             Never Miss a Price Drop
           </h2>
-          <p className="text-xl text-gray-600 mb-12 max-w-2xl mx-auto">
+          <p className="text-xl text-gray-600 mb-12 max-w-2xl mx-auto dark:text-gray-400">
             Track prices from any e-commerce site. Get instant alerts when
             prices drop. Save money effortlessly.
           </p>
@@ -82,13 +82,13 @@ export default async function Home() {
               {FEATURES.map(({ icon: Icon, title, description }) => (
                 <div
                   key={title}
-                  className="bg-white p-6 rounded-xl border border-gray-200"
+                  className="bg-white p-6 rounded-xl border border-gray-200 dark:bg-gray-900 dark:border-gray-800"
                 >
-                  <div className="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center mb-4 mx-auto">
+                  <div className="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center mb-4 mx-auto dark:bg-orange-950">
                     <Icon className="w-6 h-6 text-orange-500" />
                   </div>
-                  <h3 className="font-semibold text-gray-900 mb-2">{title}</h3>
-                  <p className="text-sm text-gray-600">{description}</p>
+                  <h3 className="font-semibold text-gray-900 mb-2 dark:text-gray-50">{title}</h3>
+                  <p className="text-sm text-gray-600 dark:text-gray-400">{description}</p>
                 </div>
               ))}
             </div>
@@ -100,10 +100,10 @@ export default async function Home() {
       {user && products.length > 0 && (
         <section className="max-w-7xl mx-auto px-4 pb-20">
           <div className="flex items-center justify-between mb-6">
-            <h3 className="text-2xl font-bold text-gray-900">
+            <h3 className="text-2xl font-bold text-gray-900 dark:text-gray-50">
               Your Tracked Products
             </h3>
-            <span className="text-sm text-gray-500">
+            <span className="text-sm text-gray-500 dark:text-gray-400">
               {products.length} {products.length === 1 ? "product" : "products"}
             </span>
           </div>
@@ -119,12 +119,12 @@ export default async function Home() {
       {/* Empty State */}
       {user && products.length === 0 && (
         <section className="max-w-2xl mx-auto px-4 pb-20 text-center">
-          <div className="bg-white rounded-xl border-2 border-dashed border-gray-300 p-12">
+          <div className="bg-white rounded-xl border-2 border-dashed border-gray-300 p-12 dark:bg-gray-900 dark:border-gray-700">
             <TrendingDown className="w-16 h-16 text-gray-400 mx-auto mb-4" />
-            <h3 className="text-xl font-semibold text-gray-900 mb-2">
+            <h3 className="text-xl font-semibold text-gray-900 mb-2 dark:text-gray-50">
               No products yet
             </h3>
-            <p className="text-gray-600">
+            <p className="text-gray-600 dark:text-gray-400">
               Add your first product above to start tracking prices!
             </p>
           </div>

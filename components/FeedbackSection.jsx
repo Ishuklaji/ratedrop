@@ -35,12 +35,12 @@ export default function FeedbackSection() {
 
   return (
     <section className="max-w-2xl mx-auto px-4 pb-20">
-      <div className="bg-white rounded-xl border border-gray-200 p-8 text-center">
+      <div className="bg-white rounded-xl border border-gray-200 p-8 text-center dark:bg-gray-900 dark:border-gray-800">
         <MessageSquare className="w-10 h-10 text-orange-500 mx-auto mb-4" />
-        <h3 className="text-2xl font-bold text-gray-900 mb-2">
+        <h3 className="text-2xl font-bold text-gray-900 mb-2 dark:text-gray-50">
           Got Feedback?
         </h3>
-        <p className="text-gray-600 mb-6">
+        <p className="text-gray-600 mb-6 dark:text-gray-400">
           Found a bug, or a site that won&apos;t track correctly? Let us know.
         </p>
 
